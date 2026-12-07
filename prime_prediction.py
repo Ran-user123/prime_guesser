@@ -1,6 +1,7 @@
 import pandas as pd
 import generate_dataset
 import predict_next
+import matplotlib.pyplot as plt
 
 
 
@@ -30,6 +31,41 @@ for i in numbers_to_train_on:
           """)
     print("__________________________________________________\n")
     
-    means.append(mean)
+    means.append({"Mean":mean, "Number":i})
     
-    
+
+
+
+df = pd.DataFrame(means)
+
+df = pd.DataFrame(means)
+
+fig, ax = plt.subplots(figsize=(10, 6))
+
+# Plot at evenly spaced positions instead of raw numbers
+x = range(len(df))
+bars = ax.bar(x, df["Mean"], width=0.6, color="#4C72B0",
+              edgecolor="black", linewidth=1.2)
+
+# Label the x-axis with the actual training sizes
+ax.set_xticks(x)
+ax.set_xticklabels([str(n) for n in df["Number"]])
+
+# Show exact values above each bar
+for bar, mean in zip(bars, df["Mean"]):
+    ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 1,
+            f"{mean}%", ha="center", va="bottom", fontsize=11, fontweight="bold")
+
+ax.set_xlabel("Numbers trained on")
+ax.set_ylabel("Mean % of primes predicted correctly")
+ax.set_title("Model Accuracy vs. Training Dataset Size", fontsize=14, fontweight="bold")
+ax.set_ylim(0, 100)  # accuracy is a percentage, cap the axis at 100
+
+# Cleaner look: remove top/right borders, add subtle gridlines
+ax.spines["top"].set_visible(False)
+ax.spines["right"].set_visible(False)
+ax.grid(axis="y", linestyle="--", alpha=0.5)
+
+plt.tight_layout()
+fig.savefig("accuracy_chart.png", dpi=200)
+plt.show()
