@@ -2,7 +2,26 @@ A couple of python scripts to create a ML model to predict prime numbers and com
 
 Uses Miller-Rabin to guess, so is not 100% accurate when showing actual primes
 
-More Desc to come 
+Run prime_prediction.py to get started
 
-Simply run prime_prediction.py to get started
+
+
+
+
+
+What the data shows
+
+The data shows that the more numbers the model is given, the higher the accuracy, however, this seems to total out at 100 numbers and accuracy continues to drop, the reasoning for this is that after 100, primes become more scarce and thus a model trained on a higher dataset would drop in accuracy
+
+
+
+
+
+
+
+
+
+
+
+
 
