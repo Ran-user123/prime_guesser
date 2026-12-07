@@ -4,6 +4,7 @@ beyond the dataset range (the 'next' numbers).
 Run on your own hardware:
     python3 predict_next.py prime_dataset.csv
 """
+import os
 import sys
 import pandas as pd
 from sklearn.model_selection import train_test_split
@@ -36,7 +37,6 @@ def miller_rabin(n, rounds=20):
         else:
             return False
     return True
-
 
 def main(csv_path, amount_to_guess):
     counter = 0
@@ -90,7 +90,9 @@ def main(csv_path, amount_to_guess):
                 false_positives += 1
         counter3 += 1
 
+    percentage = (primes_correct / primes_in_set) * 100
     summary_rows.append({
+        "percentage_right": percentage,
         "number_trained": max_seen,
         "primes_in_set": primes_in_set,
         "primes_correct": primes_correct,     # <- "primes got right"
@@ -100,12 +102,18 @@ def main(csv_path, amount_to_guess):
         "total_guess": counter3,
     })
 
-if __name__ == "__main__":
-    csv_path = sys.argv[1] if len(sys.argv) > 1 else "prime_dataset.csv"
-    
+def check_accuracy(csv_path, count):
+    summary_rows.clear()  # FIX: reset so each iteration's results are independent
+
     to_test = [101,201,301,401,501,1001,2001,10001,100001,1000001]
-    
+
     for i in to_test:
         main(csv_path,i)
     summary_df = pd.DataFrame(summary_rows)
     print(summary_df)
+
+    # FIX: create the results directory if it doesn't exist
+    os.makedirs("results", exist_ok=True)
+    summary_df.to_csv(f"results/result_{count}.csv", index=False)
+
+    return summary_df["percentage_right"].mean(), summary_df["primes_in_set"], summary_df["primes_correct"]

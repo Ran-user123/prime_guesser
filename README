@@ -1,0 +1,7 @@
+A couple of python scripts to create a ML model to predict prime numbers and compare against the actual
+
+Uses Miller-Rabin to guess, so is not 100% accurate when showing actual primes
+
+More Desc to come 
+
+Simply run prime_prediction.py to get started

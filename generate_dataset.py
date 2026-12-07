@@ -59,11 +59,11 @@ def features(n):
     }
 
 
-def main():
-    count = int(sys.argv[1]) if len(sys.argv) > 1 else 1000
+def main(count):
     rows = [features(i) for i in range(1, count + 1)]  # sequential from 1
+    
 
-    with open("prime_dataset.csv", "w", newline="") as f:
+    with open(f"prime_dataset_{count}.csv", "w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         writer.writeheader()
         writer.writerows(rows)
@@ -71,6 +71,7 @@ def main():
     num_primes = sum(1 for r in rows if r["label"])
     print(f"Wrote {len(rows)} rows to prime_dataset.csv")
     print(f"  primes (True): {num_primes}, composites (False): {len(rows) - num_primes}")
+    
 
 
 if __name__ == "__main__":
